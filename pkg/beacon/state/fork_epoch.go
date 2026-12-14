@@ -20,6 +20,7 @@ var (
 		spec.DataVersionFulu,
 		spec.DataVersionGloas,
 		spec.DataVersionHeze,
+		spec.DataVersionPQ,
 	}
 )
 
