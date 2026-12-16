@@ -286,10 +286,15 @@ func (n *node) FetchValidators(ctx context.Context, state string, indices []phas
 		return nil, errors.New("client does not implement eth2client.ValidatorsProvider")
 	}
 
+	versioned := make([]spec.VersionedPubKey, len(pubKeys))
+	for i := range pubKeys {
+		versioned[i] = spec.VersionedPubKey{Version: spec.DataVersionPhase0, BLS: &pubKeys[i]}
+	}
+
 	rsp, err := provider.Validators(ctx, &eapi.ValidatorsOpts{
 		State:   state,
 		Indices: indices,
-		PubKeys: pubKeys,
+		PubKeys: versioned,
 	})
 	if err != nil {
 		return nil, err
