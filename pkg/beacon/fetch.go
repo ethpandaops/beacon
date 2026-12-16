@@ -280,21 +280,16 @@ func (n *node) FetchBeaconStateRoot(ctx context.Context, state string) (phase0.R
 	return *rsp.Data, nil
 }
 
-func (n *node) FetchValidators(ctx context.Context, state string, indices []phase0.ValidatorIndex, pubKeys []phase0.BLSPubKey) (map[phase0.ValidatorIndex]*v1.Validator, error) {
+func (n *node) FetchValidators(ctx context.Context, state string, indices []phase0.ValidatorIndex, pubKeys []spec.VersionedPubKey) (map[phase0.ValidatorIndex]*v1.Validator, error) {
 	provider, isProvider := n.client.(eth2client.ValidatorsProvider)
 	if !isProvider {
 		return nil, errors.New("client does not implement eth2client.ValidatorsProvider")
 	}
 
-	versioned := make([]spec.VersionedPubKey, len(pubKeys))
-	for i := range pubKeys {
-		versioned[i] = spec.VersionedPubKey{Version: spec.DataVersionPhase0, BLS: &pubKeys[i]}
-	}
-
 	rsp, err := provider.Validators(ctx, &eapi.ValidatorsOpts{
 		State:   state,
 		Indices: indices,
-		PubKeys: versioned,
+		PubKeys: pubKeys,
 	})
 	if err != nil {
 		return nil, err
