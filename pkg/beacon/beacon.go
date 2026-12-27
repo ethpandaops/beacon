@@ -102,7 +102,7 @@ type Node interface {
 	// partial reads retain transport resources, so callers should bound concurrency.
 	OpenRawExecutionPayloadEnvelope(ctx context.Context, blockID string, contentType string) (*api.RawResponse, error)
 	// FetchValidators fetches the validators for the given state id and validator ids.
-	FetchValidators(ctx context.Context, state string, indices []phase0.ValidatorIndex, pubKeys []phase0.BLSPubKey) (map[phase0.ValidatorIndex]*v1.Validator, error)
+	FetchValidators(ctx context.Context, state string, indices []phase0.ValidatorIndex, pubKeys []spec.VersionedPubKey) (map[phase0.ValidatorIndex]*v1.Validator, error)
 	// FetchFinality fetches the finality checkpoint for the state id.
 	FetchFinality(ctx context.Context, stateID string) (*v1.Finality, error)
 	// FetchGenesis fetches the genesis configuration.
